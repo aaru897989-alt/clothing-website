@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesiWear — Apna Style, Apna Armari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Announcement marquee -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>🎉 FREE SHIPPING ₹999+ par</span>
+      <span>✨ CODE <b>DESI30</b> se 30% OFF</span>
+      <span>🔥 New Winter Collection aa gayi</span>
+      <span>💫 7-day easy returns</span>
+      <span>🎉 FREE SHIPPING ₹999+ par</span>
+      <span>✨ CODE <b>DESI30</b> se 30% OFF</span>
+      <span>🔥 New Winter Collection aa gayi</span>
+      <span>💫 7-day easy returns</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Desi<span>Wear</span><em>.</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#wardrobe">Armari</a></li>
+      <li><a href="shop.html">Shop All</a></li>
+      <li><a href="index.html#discount">Offer</a></li>
+      <li><a href="#" class="btn-signin">Sign In</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="shop.html" class="nav-shop-btn">Shop All</a>
+      <div class="cart" onclick="toggleCart()" title="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span id="cart-count">0</span>
+      </div>
+      <div class="menu-btn" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="grain"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge reveal">✦ New Season 2026</div>
+        <h1 class="reveal">Apna Style,<br /><span class="grad-text">Apna Armari</span></h1>
+        <p class="reveal">Kapde jo aapki personality bolte hain. Hangers pe latki hui poori collection — kisi bhi item ko click karo aur wo top pe aa jayega.</p>
+        <div class="hero-cta reveal">
+          <button class="btn btn-primary" onclick="scrollToWardrobe()">Armari Dekho <span>↓</span></button>
+          <a href="shop.html" class="btn btn-shop">Shop All <span>→</span></a>
+          <button class="btn btn-ghost" onclick="openSignIn()">Sign In with OTP</button>
+        </div>
+        <div class="hero-stats reveal">
+          <div><strong data-count="1200">0</strong><span>+ Happy Customers</span></div>
+          <div><strong data-count="85">0</strong><span>+ Styles</span></div>
+          <div><strong data-count="4.9">0</strong><span>★ Rating</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-card fc-1"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=80" alt="" /></div>
+        <div class="float-card fc-2"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300&q=80" alt="" /></div>
+        <div class="float-card fc-3"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&q=80" alt="" /></div>
+        <div class="hero-ring"></div>
+      </div>
+    </div>
+
+    <div class="scroll-hint"><span></span>Scroll karo</div>
+  </section>
+
+  <!-- Wardrobe / Armari -->
+  <section id="wardrobe" class="wardrobe-section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The Wardrobe</span>
+        <h2 class="section-title">Apna Armari</h2>
+        <p class="section-sub">Sare kapde hangers pe latke hain. <b>Kisi bhi item par click karo — wo top pe aa jayega.</b></p>
+      </div>
+      <div class="wardrobe">
+        <div class="rail"></div>
+        <div class="rail-glow"></div>
+        <div class="wardrobe-rail" id="wardrobe-rail"></div>
+      </div>
+      <p class="drag-hint">← → Side mein scroll karo</p>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section id="featured" class="featured-section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Handpicked</span>
+        <h2 class="section-title">Featured Collection</h2>
+        <p class="section-sub">Sabse pasandida pieces — limited stock.</p>
+      </div>
+      <div class="featured-grid" id="featured-grid"></div>
+      <div class="center-cta"><a href="shop.html" class="btn btn-shop btn-lg">Poora Collection Dekho <span>→</span></a></div>
+    </div>
+  </section>
+
+  <!-- Discount -->
+  <section id="discount" class="discount-section">
+    <div class="container">
+      <div class="discount-card reveal">
+        <div class="discount-noise"></div>
+        <div class="discount-inner">
+          <div class="discount-badge">🎉 Limited Time Offer</div>
+          <h2>Extra <span class="grad-text-light">30% OFF</span></h2>
+          <p>Code use karo aur apne pehle order par bhari discount pao!</p>
+          <div class="discount-input">
+            <input type="text" id="coupon-code" placeholder="Coupon code..." value="DESI30" readonly />
+            <button onclick="applyCoupon()">Copy &amp; Apply</button>
+          </div>
+          <p id="coupon-msg" class="msg"></p>
+        </div>
+        <div class="discount-big">30%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fashion in Motion (video-type) -->
+  <section id="motion" class="motion-section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Fashion Reel</span>
+        <h2 class="section-title">Fashion in Motion</h2>
+        <p class="section-sub">Hamari nayi collection — ek video reel ke andar.</p>
+      </div>
+      <div class="motion-player reveal">
+        <div class="motion-slides" id="motion-slides"></div>
+        <div class="motion-overlay"></div>
+        <div class="motion-top">
+          <span class="live-dot"></span> DesiWear Reel · Winter '26
+        </div>
+        <button class="motion-play" id="motion-play" onclick="toggleMotion()" aria-label="Play/Pause">❚❚</button>
+        <div class="motion-caption" id="motion-caption"></div>
+        <div class="motion-bar"><div class="motion-progress" id="motion-progress"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="logo">Desi<span>Wear</span><em>.</em></div>
+      <p>&copy; 2026 DesiWear Clothing Brand. Sabhi hakk surakshit.</p>
+      <p class="footer-sub">Banaya gaya ❤️ aapki clothing brand ke liye</p>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
